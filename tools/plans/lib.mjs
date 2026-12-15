@@ -177,13 +177,35 @@ export function toSVG(M, labels) {
     const name = L.t && L.t.length * fs * 0.5 * 0.62 < rw ? `<tspan class="lb-n" x="${f2(r.l[0])}" dy="${f2(fs * 1.05)}">${L.t}</tspan>` : '';
     return `<text data-room="${ea(r.n)}" x="${f2(r.l[0])}" y="${f2(r.l[1])}"><tspan class="lb-a" x="${f2(r.l[0])}">${L.a}</tspan>${name}</text>`;
   }).join('')}</g>`;
-  // hover labels: name + area pill per room, shown only while the room is highlighted
-  const hs = Math.max(W / 24, D / 17.3); // ~same on-screen size in the apartment-page plan box
+  // hover labels: name + area per room, shown only while the room is highlighted
+  const hs = Math.max(W / 34, D / 24.5); // ~same on-screen size in the apartment-page plan box
   s += `<g class="hlb" style="font-size:${f2(hs)}px">${M.rooms.filter((r) => r.n && labels.rooms[r.n]).map((r) => {
     const L = labels.rooms[r.n], xs = r.p.map((q) => q[0]), ys = r.p.map((q) => q[1]);
     const c = r.l ? [r.l[0], r.l[1] + hs * 0.1] : [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
-    const w = Math.max(L.a.length * 0.56, r.n.length * 0.5 * 0.66) * hs + hs * 0.9;
-    return `<g transform="translate(${f2(c[0])} ${f2(c[1])})"><g data-room="${ea(r.n)}"><rect x="${f2(-w / 2)}" y="${f2(-hs * 1.2)}" width="${f2(w)}" height="${f2(hs * 2.25)}" rx="${f2(hs * 0.35)}"/><text y="${f2(-hs * 0.12)}" class="hlb-a">${L.a}</text><text y="${f2(hs * 0.66)}" class="hlb-n">${ea(r.n)}</text></g></g>`;
+    // fit the label into the room: centre it across the room, pick full or short name,
+    // turn it vertical in narrow tall rooms, shrink only as a last resort
+    const seg = (pos, k) => { // free segment along axis (1-k) through the line coord pos on axis k, containing c
+      const X = [];
+      r.p.forEach((a, i) => { const b = r.p[(i + 1) % r.p.length]; if ((a[k] <= pos) !== (b[k] <= pos)) X.push(a[1 - k] + (pos - a[k]) / (b[k] - a[k]) * (b[1 - k] - a[1 - k])); });
+      X.sort((u, v) => u - v);
+      for (let i = 0; i + 1 < X.length; i += 2) if (X[i] <= c[1 - k] + 1e-6 && c[1 - k] <= X[i + 1] + 1e-6) return [X[i], X[i + 1]];
+      const v = k ? xs : ys; return [Math.min(...v), Math.max(...v)];
+    };
+    const both = (pos, k) => { const a = seg(pos - hs * 0.5, k), b = seg(pos + hs * 0.5, k); return [Math.max(a[0], b[0]), Math.min(a[1], b[1])]; };
+    const H = both(c[1], 1); c[0] = (H[0] + H[1]) / 2;
+    const V = both(c[0], 0);
+    const tw = (t, em, k) => t.length * em * k * hs;
+    const aw = tw(L.a, 1, 0.56);
+    const fit = (avail) => {
+      const nm = [r.n, L.t].find((t) => t && Math.max(aw, tw(t, 0.6, 0.72)) <= avail) || L.t || r.n;
+      return { nm, k: Math.min(1, avail / Math.max(aw, tw(nm, 0.6, 0.72))) };
+    };
+    const h = fit(H[1] - H[0] - 0.12), v = fit(V[1] - V[0] - 0.12);
+    const vert = h.k < 0.85 && v.k > h.k + 0.15;
+    const { nm, k } = vert ? v : h;
+    if (vert) c[1] = (V[0] + V[1]) / 2;
+    const tf = `translate(${f2(c[0])} ${f2(c[1])})${vert ? ' rotate(-90)' : ''}${k < 0.99 ? ` scale(${f2(Math.max(0.65, k))})` : ''}`;
+    return `<g transform="${tf}"><g data-room="${ea(r.n)}"><text y="${f2(-hs * 0.12)}" class="hlb-a">${L.a}</text><text y="${f2(hs * 0.78)}" class="hlb-n">${ea(nm)}</text></g></g>`;
   }).join('')}</g>`;
   return s + '</svg>';
 }

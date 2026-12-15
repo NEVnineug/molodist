@@ -492,9 +492,9 @@ fieldset.fgroup{border:0;margin:0;padding:0}
 .vizbox.is-hl .viz__2d{opacity:1;transform:none}
 .plan2d .hlb [data-room]{opacity:0;transform:translateY(.12px) scale(.92);transform-box:fill-box;transform-origin:center;transition:opacity .3s var(--ease),transform .4s var(--ease-out);pointer-events:none}
 .plan2d .hlb [data-room].is-on{opacity:1;transform:none}
-.plan2d .hlb rect{fill:#151517}
-.plan2d .hlb .hlb-a{font-size:1em;font-weight:700;fill:#fff;letter-spacing:-.01em}
-.plan2d .hlb .hlb-n{font-size:.52em;font-weight:600;fill:#C9C5BE;letter-spacing:.04em;text-transform:uppercase}
+.plan2d .hlb text{fill:#9E2D25;fill-opacity:.82;paint-order:stroke;stroke:#F6E4E1;stroke-opacity:.55;stroke-width:.1em;stroke-linejoin:round}
+.plan2d .hlb .hlb-a{font-size:1em;font-weight:600;letter-spacing:-.01em}
+.plan2d .hlb .hlb-n{font-size:.6em;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
 .aplan--viz .plan2d .plb{display:none}
 .vizbox.is-hl .viz__3d{opacity:0;pointer-events:none}
 
