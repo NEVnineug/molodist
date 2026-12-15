@@ -468,7 +468,7 @@ fieldset.fgroup{border:0;margin:0;padding:0}
 }
 .vizbox.is-3d .viz__b--3d{background:var(--red);color:#fff}
 .viz__b:focus-visible{outline:2px solid var(--red-text);outline-offset:1px}
-.plan2d{display:block;width:100%;height:100%}
+.plan2d{display:block;width:100%;height:100%;overflow:visible}
 .plan2d .wa polygon{fill:#262626}
 .plan2d .fu *{fill:#F7F4EE;stroke:#8D867B;stroke-width:.016;stroke-linejoin:round}
 .plan2d .fu .dk{fill:#D3CBBE}
@@ -490,6 +490,12 @@ fieldset.fgroup{border:0;margin:0;padding:0}
 .plan2d text{transition:fill .3s}
 .plan2d text.is-on .lb-a,.plan2d text.is-on .lb-n{fill:#B8322A}
 .vizbox.is-hl .viz__2d{opacity:1;transform:none}
+.plan2d .hlb [data-room]{opacity:0;transform:translateY(.12px) scale(.92);transform-box:fill-box;transform-origin:center;transition:opacity .3s var(--ease),transform .4s var(--ease-out);pointer-events:none}
+.plan2d .hlb [data-room].is-on{opacity:1;transform:none}
+.plan2d .hlb rect{fill:#151517}
+.plan2d .hlb .hlb-a{font-size:1em;font-weight:700;fill:#fff;letter-spacing:-.01em}
+.plan2d .hlb .hlb-n{font-size:.52em;font-weight:600;fill:#C9C5BE;letter-spacing:.04em;text-transform:uppercase}
+.aplan--viz .plan2d .plb{display:none}
 .vizbox.is-hl .viz__3d{opacity:0;pointer-events:none}
 
 /* ---------- apartment detail ---------- */
@@ -509,7 +515,7 @@ fieldset.fgroup{border:0;margin:0;padding:0}
 .vizbox.is-3d .viz__3d,.viz__3d:focus-visible{pointer-events:auto;opacity:1;transform:none}
 @media (hover:hover){.vizbox:hover:not(.is-2d) .viz__3d{pointer-events:auto}}
 .stack>.viz__hint{margin-top:14px}
-@media (max-width:720px){.aplan--viz{aspect-ratio:1/1}.aplan__orig{font-size:12px}}
+@media (max-width:720px){.aplan--viz{aspect-ratio:1/1}.aplan--viz .plan2d .hlb [data-room].is-on{transform:scale(1.2)}.aplan__orig{font-size:12px}}
 .ainfo{position:sticky;top:calc(var(--header) + 20px);display:grid;gap:16px}
 .ainfo__card{border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;display:grid;gap:22px;background:var(--surface)}
 .kv{display:grid;gap:0}

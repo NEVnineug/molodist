@@ -223,6 +223,15 @@
       vbox.classList.toggle('is-hl', !!name); vsvg.classList.toggle('has-hl', !!name);
       zones.forEach((z) => z.classList.toggle('is-on', z.dataset.room === name));
       rows.forEach((r) => r.classList.toggle('is-on', r.dataset.room === name));
+      // fit the label pill to the real text width once fonts are in
+      zones.forEach((z) => {
+        if (z.dataset.room !== name || z.dataset.fit) return;
+        const rect = $('rect', z), tx = $$('text', z); if (!rect || !tx.length) return;
+        try {
+          const w = Math.max(...tx.map((t) => t.getBBox().width)), pad = +rect.getAttribute('height') * 0.2;
+          rect.setAttribute('x', String(-w / 2 - pad)); rect.setAttribute('width', String(w + pad * 2)); z.dataset.fit = '1';
+        } catch (e) { /* not rendered yet */ }
+      });
     };
     rows.forEach((r) => {
       r.addEventListener('mouseenter', () => hover && set(r.dataset.room));

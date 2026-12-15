@@ -177,5 +177,13 @@ export function toSVG(M, labels) {
     const name = L.t && L.t.length * fs * 0.5 * 0.62 < rw ? `<tspan class="lb-n" x="${f2(r.l[0])}" dy="${f2(fs * 1.05)}">${L.t}</tspan>` : '';
     return `<text data-room="${ea(r.n)}" x="${f2(r.l[0])}" y="${f2(r.l[1])}"><tspan class="lb-a" x="${f2(r.l[0])}">${L.a}</tspan>${name}</text>`;
   }).join('')}</g>`;
+  // hover labels: name + area pill per room, shown only while the room is highlighted
+  const hs = Math.max(W / 24, D / 17.3); // ~same on-screen size in the apartment-page plan box
+  s += `<g class="hlb" style="font-size:${f2(hs)}px">${M.rooms.filter((r) => r.n && labels.rooms[r.n]).map((r) => {
+    const L = labels.rooms[r.n], xs = r.p.map((q) => q[0]), ys = r.p.map((q) => q[1]);
+    const c = r.l ? [r.l[0], r.l[1] + hs * 0.1] : [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+    const w = Math.max(L.a.length * 0.56, r.n.length * 0.5 * 0.66) * hs + hs * 0.9;
+    return `<g transform="translate(${f2(c[0])} ${f2(c[1])})"><g data-room="${ea(r.n)}"><rect x="${f2(-w / 2)}" y="${f2(-hs * 1.2)}" width="${f2(w)}" height="${f2(hs * 2.25)}" rx="${f2(hs * 0.35)}"/><text y="${f2(-hs * 0.12)}" class="hlb-a">${L.a}</text><text y="${f2(hs * 0.66)}" class="hlb-n">${ea(r.n)}</text></g></g>`;
+  }).join('')}</g>`;
   return s + '</svg>';
 }
