@@ -21,7 +21,7 @@ python3 -m http.server -d docs 8000   # локальний перегляд
 
 ## Деплой
 
-Workflow `.github/workflows/pages.yml` збирає сайт і публікує його на GitHub Pages після пушу в `main`. У налаштуваннях репозиторію: **Settings → Pages → Source: GitHub Actions**. Змінні `FORM_ENDPOINT` і `GTM_ID` задаються в **Settings → Secrets and variables → Actions → Variables**.
+Workflow `.github/workflows/static.yml` збирає сайт і публікує його на GitHub Pages після кожного пушу в гілку за замовчуванням. У налаштуваннях репозиторію: **Settings → Pages → Source: GitHub Actions**. Змінні `FORM_ENDPOINT` і `GTM_ID` задаються в **Settings → Secrets and variables → Actions → Variables**.
 
 На будь-який інший хостинг достатньо завантажити вміст `docs/` після збірки.
 
