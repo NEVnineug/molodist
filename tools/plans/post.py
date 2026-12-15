@@ -12,6 +12,6 @@ bg = Image.new('RGBA', (W, H), paper)
 bg = Image.composite(Image.new('RGBA', (W, H), (150, 140, 128, 255)), bg, sh)
 bg.alpha_composite(im)
 bg = bg.convert('RGB')
-for s in (1000, 600):
+for s in (1600, 1000, 600):
     bg.resize((s, s), Image.LANCZOS).save(f'{out}-{s}.webp', 'WEBP', quality=86, method=6)
 print('  saved', out)

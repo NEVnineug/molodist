@@ -63,7 +63,7 @@ if (!flag('svg-only')) {
     const png = path.join(RAW, `${m.slug}.png`);
     fs.writeFileSync(png, Buffer.from(url.split(',')[1], 'base64'));
     execFileSync('python3', [path.join(DIR, 'post.py'), png, path.join(OUT_IMG, m.slug)], { stdio: 'inherit' });
-    manifest[m.slug].img = { src: `plans/${m.slug}-1000.webp`, srcset: `plans/${m.slug}-600.webp 600w, plans/${m.slug}-1000.webp 1000w`, w: 1000, h: 1000 };
+    manifest[m.slug].img = { src: `plans/${m.slug}-1000.webp`, srcset: `plans/${m.slug}-600.webp 600w, plans/${m.slug}-1000.webp 1000w, plans/${m.slug}-1600.webp 1600w`, big: `plans/${m.slug}-1600.webp`, w: 1000, h: 1000 };
     console.log('3d ', m.slug, ((Date.now() - t) / 1000).toFixed(1) + 's');
     await page.close();
   }

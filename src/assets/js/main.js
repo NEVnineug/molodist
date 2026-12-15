@@ -209,7 +209,7 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-viz]'); if (!b) return;
     e.preventDefault();
-    const card = b.closest('.acard--viz'), v = b.dataset.viz;
+    const card = b.closest('.vizbox'), v = b.dataset.viz;
     card.classList.toggle('is-3d', v === '3d'); card.classList.toggle('is-2d', v === '2d');
     $$('[data-viz]', card).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   });

@@ -423,6 +423,7 @@ function aptPage(a) {
   const sim = similar.length >= 3 ? similar : [...similar, ...D.apartments.filter((x) => x.slug !== a.slug && x.type === a.type && x.project !== a.project && D.P[x.project].city === p.city)].slice(0, 3);
   const ctxImg = a.plan ? imgUrl(a.plan, 480) : '';
   const t = p.terms;
+  const viz = D.viz[a.slug];
   const ci = [['Головна', ''], ['Квартири', 'apartments/'], [`ЖК «${p.name}»`, `projects/${p.slug}/`], [`${TYPE_SHORT[a.type]} ${fmt(a.area, 2)} м²`]];
   const dataCtx = `data-ctx="${esc(title)}" data-img="${ctxImg}" data-sub="${esc(`ЖК «${p.name}» · ${p.cityName}`)}"`;
   const body = `
@@ -432,7 +433,14 @@ function aptPage(a) {
 </div></section>
 <section class="section" style="padding-top:48px"><div class="container adetail">
   <div class="stack" style="--s:24px">
-    <div class="aplan">${a.plan ? `<a href="${imgUrl(a.plan)}" data-lb="plan" data-cap="${esc(title)}" data-plan aria-label="Збільшити планування">${pic(a.plan, { alt: `Планування: ${title}`, sizes: '(max-width:1080px) 100vw, 60vw', eager: true })}</a><span class="aplan__zoom chip">${icon('zoom')} Збільшити</span>` : '<p class="muted">Планування уточнюйте у відділі продажів</p>'}</div>
+    ${viz ? `<div class="aplan aplan--viz vizbox">
+      <div class="viz__2d">${viz.svg}</div>
+      <a class="viz__3d" href="${asset('img/' + viz.img.big)}" data-lb="plan" data-cap="3D-візуалізація з меблями — ${esc(title)}" data-plan aria-label="Збільшити 3D-візуалізацію">${pic(viz.img, { alt: `3D-візуалізація з меблями: ${title}`, sizes: '(max-width:1080px) 100vw, 60vw', eager: true })}<span class="viz__note">Меблі та декор — для прикладу</span></a>
+      ${a.plan ? `<a class="aplan__orig chip" href="${imgUrl(a.plan)}" data-lb="plan" data-cap="Планування від забудовника — ${esc(title)}" data-plan>${icon('zoom')} Оригінал плану</a>` : ''}
+      <div class="viz__tabs" role="group" aria-label="Вигляд планування"><button type="button" class="viz__b viz__b--2d" aria-pressed="true" data-viz="2d">2D</button><button type="button" class="viz__b viz__b--3d" aria-pressed="false" data-viz="3d">3D</button></div>
+    </div>
+    <p class="small muted viz__hint">Наведіть курсор на планування або натисніть «3D», щоб побачити квартиру з меблями. Натисніть на 3D, щоб збільшити.</p>`
+    : `<div class="aplan">${a.plan ? `<a href="${imgUrl(a.plan)}" data-lb="plan" data-cap="${esc(title)}" data-plan aria-label="Збільшити планування">${pic(a.plan, { alt: `Планування: ${title}`, sizes: '(max-width:1080px) 100vw, 60vw', eager: true })}</a><span class="aplan__zoom chip">${icon('zoom')} Збільшити</span>` : '<p class="muted">Планування уточнюйте у відділі продажів</p>'}</div>`}
     ${a.floor ? `<div class="stack" style="--s:14px"><h2 class="h3">План поверху</h2><a class="aplan" style="min-height:0" href="${imgUrl(a.floor)}" data-lb="floor" data-cap="План поверху — ${esc(title)}" data-plan>${pic(a.floor, { alt: `План поверху з квартирою ${fmt(a.area, 2)} м², ЖК «${p.name}»`, sizes: '(max-width:1080px) 100vw, 60vw' })}</a></div>` : ''}
   </div>
   <div class="ainfo">

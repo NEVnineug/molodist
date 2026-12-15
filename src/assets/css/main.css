@@ -452,21 +452,21 @@ fieldset.fgroup{border:0;margin:0;padding:0}
 .viz__3d{opacity:0;transform:scale(1.05)}
 .acard__plan .viz__3d img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;transform:none}
 .viz__note{position:absolute;left:12px;bottom:10px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#5d5850;background:rgba(236,234,229,.85);padding:3px 8px;border-radius:2px}
-.acard--viz.is-3d .viz__3d{opacity:1;transform:none}
-.acard--viz.is-3d .viz__2d{opacity:0;transform:scale(.97)}
+.vizbox.is-3d .viz__3d{opacity:1;transform:none}
+.vizbox.is-3d .viz__2d{opacity:0;transform:scale(.97)}
 @media (hover:hover){
-  .acard--viz:hover:not(.is-2d) .viz__3d{opacity:1;transform:none}
-  .acard--viz:hover:not(.is-2d) .viz__2d{opacity:0;transform:scale(.97)}
+  .vizbox:hover:not(.is-2d) .viz__3d{opacity:1;transform:none}
+  .vizbox:hover:not(.is-2d) .viz__2d{opacity:0;transform:scale(.97)}
   .acard--viz:hover .acard__plan img{transform:none}
 }
 .viz__tabs{position:absolute;top:10px;right:10px;z-index:3;display:flex;padding:3px;gap:2px;background:#1B1B1E;border-radius:999px}
 .viz__b{min-width:40px;height:30px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#B0ADA7;transition:background .3s,color .3s}
 .viz__b[aria-pressed="true"]{background:var(--text);color:#0B0B0C}
 @media (hover:hover){
-  .acard--viz:hover:not(.is-2d) .viz__b--3d{background:var(--red);color:#fff}
-  .acard--viz:hover:not(.is-2d) .viz__b--2d{background:transparent;color:#B0ADA7}
+  .vizbox:hover:not(.is-2d) .viz__b--3d{background:var(--red);color:#fff}
+  .vizbox:hover:not(.is-2d) .viz__b--2d{background:transparent;color:#B0ADA7}
 }
-.acard--viz.is-3d .viz__b--3d{background:var(--red);color:#fff}
+.vizbox.is-3d .viz__b--3d{background:var(--red);color:#fff}
 .viz__b:focus-visible{outline:2px solid var(--red-text);outline-offset:1px}
 .plan2d{display:block;width:100%;height:100%}
 .plan2d .wa polygon{fill:#262626}
@@ -490,6 +490,19 @@ fieldset.fgroup{border:0;margin:0;padding:0}
 .aplan{position:relative;background:var(--paper);border-radius:var(--r-lg);padding:clamp(16px,3vw,48px);display:grid;place-items:center;min-height:460px;color:#0B0B0C}
 .aplan img{max-height:660px;width:auto;object-fit:contain;cursor:zoom-in;mix-blend-mode:multiply}
 .aplan__zoom{position:absolute;right:16px;top:16px;--bg:#0B0B0C!important;--fg:#fff!important;--bd:#0B0B0C!important}
+.aplan--viz{display:block;padding:0;min-height:0;aspect-ratio:5/4;overflow:hidden}
+.aplan--viz .viz__2d{padding:clamp(56px,7vw,84px) clamp(20px,4vw,56px) clamp(20px,4vw,48px)}
+.aplan--viz .viz__3d{display:block;cursor:zoom-in}
+.aplan--viz .viz__3d img{width:100%;height:100%;max-height:none;object-fit:cover;mix-blend-mode:normal}
+.aplan--viz .viz__note{left:16px;bottom:14px;font-size:12px}
+.aplan--viz .viz__tabs{top:16px;right:16px}
+.aplan--viz .viz__b{min-width:52px;height:36px;font-size:13px}
+.aplan__orig{position:absolute;left:16px;top:16px;z-index:3;--bg:#0B0B0C!important;--fg:#fff!important;--bd:#0B0B0C!important}
+.vizbox .viz__3d{pointer-events:none}
+.vizbox.is-3d .viz__3d,.viz__3d:focus-visible{pointer-events:auto;opacity:1;transform:none}
+@media (hover:hover){.vizbox:hover:not(.is-2d) .viz__3d{pointer-events:auto}}
+.stack>.viz__hint{margin-top:14px}
+@media (max-width:720px){.aplan--viz{aspect-ratio:1/1}.aplan__orig{font-size:12px}}
 .ainfo{position:sticky;top:calc(var(--header) + 20px);display:grid;gap:16px}
 .ainfo__card{border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;display:grid;gap:22px;background:var(--surface)}
 .kv{display:grid;gap:0}

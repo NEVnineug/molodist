@@ -249,7 +249,7 @@ export function aptCard(a, D, { sizes = '(max-width:720px) 90vw, (max-width:1200
   </div>`
     : `<div class="acard__plan">${pic(a.plan, { alt: `Планування: ${TYPE_LABEL[a.type]} ${area(a.area)}, ЖК «${p.name}»`, sizes })}
     ${badges}</div>`;
-  return `<article class="acard${v ? ' acard--viz' : ''}">
+  return `<article class="acard${v ? ' acard--viz vizbox' : ''}">
   ${plan}
   <div class="acard__body">
     <h3 class="acard__title"><a href="${u('apartments/' + a.slug + '/')}">${TYPE_LABEL[a.type]}${a.code ? ` · ${esc(a.code)}` : ''}</a></h3>
