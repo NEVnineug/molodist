@@ -115,6 +115,7 @@ export function footer(D) {
         <p>${SITE.hours.map(([d, h]) => `${d}: ${h}`).join('<br>')}</p>
       </div>
     </div>
+    <div class="footer__mega" aria-hidden="true">MOLODIST</div>
     <div class="footer__bottom"><span>© ${new Date().getFullYear()} Інвестиційна група MOLODIST. Усі права захищено.</span><a href="${u('privacy-policy/')}">Політика конфіденційності</a></div>
   </div>
 </footer>`;
@@ -188,7 +189,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="MOLODIST">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${og}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#232323">
+<meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="${asset('img/favicon.svg')}" type="image/svg+xml"><link rel="icon" href="${asset('img/favicon-32.png')}" sizes="32x32"><link rel="apple-touch-icon" href="${asset('img/apple-touch-icon.png')}">
 <link rel="preload" href="${asset('fonts/onest-cyr.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset('css/main.css')}?v=${D.version}">
@@ -267,7 +268,7 @@ export function leadSection(D, { title = 'Запишіться на перегл
       <p class="lead">${text}</p>
       <div class="contact-line">${SITE.phones.map((p) => `<a href="tel:${p.tel}"><small>${p.label}</small><span>${p.text}</span></a>`).join('')}</div>
       <div class="offices">${SITE.offices.map((o) => `<div class="office"><b>${esc(o.title)}</b><span>${esc(o.addr)}</span></div>`).join('')}</div>
-      <p class="small" style="color:rgba(255,255,255,.6)">${SITE.hours.map(([d, h]) => `${d} ${h}`).join(' · ')}</p>
+      <p class="small muted">${SITE.hours.map(([d, h]) => `${d} ${h}`).join(' · ')}</p>
     </div>
     ${leadForm({ id: id + 'f', ctx })}
   </div>

@@ -111,6 +111,8 @@ function home() {
   </div>
 </section>
 
+<div class="ticker" aria-hidden="true"><div class="ticker__track">${[0, 1].map(() => `<span>${[...new Set(D.projects.map((p) => p.cityName))].map((c) => `<b>MOLODIST</b><i></i>${esc(c)}<i></i>`).join('')}</span>`).join('')}</div></div>
+
 <section class="section section--soft" aria-labelledby="ty-t">
   <div class="container">
     <div class="sec-head sec-head--row"><div><span class="eyebrow">Каталог квартир</span><h2 class="h2" id="ty-t">Оберіть свій формат</h2><p class="lead">${D.apartments.length} планувань у каталозі — від компактних Smart до чотирикімнатних квартир для великої родини.</p></div>
@@ -168,7 +170,7 @@ function home() {
   <div class="container">
     <div class="sec-head"><span class="eyebrow">Чому нам довіряють</span><h2 class="h2" id="tr-t">Повний цикл — від ділянки до ключів</h2><p class="lead">Проєктуємо, будуємо власною технікою, контролюємо якість, продаємо та обслуговуємо будинки після заселення. Тому дотримуємося термінів.</p></div>
     <ol class="process">${C.PROCESS.map((s) => `<li class="rv">${esc(s)}</li>`).join('')}</ol>
-    <div class="principles" style="margin-top:clamp(56px,6vw,88px);grid-template-columns:repeat(3,1fr)">
+    <div class="principles principles--3" style="margin-top:clamp(56px,6vw,88px)">
       ${C.TRUST.map((t) => `<a class="principle rv" href="${u(t.link)}"><span class="stat__n">${t.v}</span><p>${esc(t.t)}</p></a>`).join('')}
     </div>
   </div>
@@ -434,7 +436,7 @@ function aptPage(a) {
       <a class="btn btn--outline btn--lg btn--block" href="#lead" data-modal="lead" ${dataCtx} data-title="Записатися на перегляд" data-btn="Записатися">Записатися на перегляд</a>
       <p class="form__alt">або за телефоном <a href="tel:${p.phone}">${(C.SITE.phones.find((x) => x.tel === p.phone) || C.SITE.phones[0]).text}</a></p>
     </div>
-    ${t.installment || t.eoselia || t.evidnovlennia ? `<div class="ainfo__card" style="background:var(--soft);border-color:var(--soft)"><span class="eyebrow">Умови купівлі в ЖК</span><ul class="stack" style="--s:8px;padding-left:18px;margin:0">${[t.installment && `Розтермінування до ${t.installment} міс.`, t.first && `Перший внесок від ${t.first}%`, t.eoselia && 'єОселя', t.evidnovlennia && 'єВідновлення', t.credit && `Кредитування до ${t.credit} років`].filter(Boolean).map((x) => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+    ${t.installment || t.eoselia || t.evidnovlennia ? `<div class="ainfo__card" style="background:var(--surface-2)"><span class="eyebrow">Умови купівлі в ЖК</span><ul class="stack" style="--s:8px;padding-left:18px;margin:0">${[t.installment && `Розтермінування до ${t.installment} міс.`, t.first && `Перший внесок від ${t.first}%`, t.eoselia && 'єОселя', t.evidnovlennia && 'єВідновлення', t.credit && `Кредитування до ${t.credit} років`].filter(Boolean).map((x) => `<li>${x}</li>`).join('')}</ul></div>` : ''}
   </div>
 </div></section>
 ${sim.length ? `<section class="section section--soft"><div class="container"><div class="sec-head sec-head--row"><div><span class="eyebrow">Схожі планування</span><h2 class="h2">Можливо, вас зацікавить</h2></div><a class="link" href="${u('apartments/' + TYPE_SLUG[a.type] + '/')}">Усі ${TYPE_PLURAL[a.type].toLowerCase()} ${icon('arrow')}</a></div><div class="agrid">${sim.map((x) => aptCard(x, D)).join('')}</div></div></section>` : ''}
@@ -456,13 +458,13 @@ function commercialPages() {
   ${crumbs([['Головна', ''], ['Комерційна нерухомість']])}
   <h1 class="h1">Комерційна нерухомість у ЖК MOLODIST</h1>
   <p class="lead">${esc(C.COMMERCIAL.lead)}</p>
-  <div class="tags">${C.COMMERCIAL.uses.map((x) => `<span class="chip" style="background:rgba(255,255,255,.1);color:#fff">${esc(x)}</span>`).join('')}</div>
+  <div class="tags">${C.COMMERCIAL.uses.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div>
 </div></section>
 <section class="section section--tight"><div class="container split split--top">
   <div class="prose">${C.COMMERCIAL.text.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
-  <div class="terms__list" style="background:var(--line);border-color:var(--line)">
+  <div class="terms__list">
     <div class="term term--red"><span class="term__v">${D.commercial.length}</span><span class="term__t">приміщень у каталозі</span></div>
-    <div class="term" style="background:var(--ink)"><span class="term__v">13–1200<small>м²</small></span><span class="term__t">площі приміщень із можливістю об’єднання</span></div>
+    <div class="term term--dark"><span class="term__v">13–1200<small>м²</small></span><span class="term__t">площі приміщень із можливістю об’єднання</span></div>
   </div>
 </div></section>
 <section class="section" style="padding-top:0"><div class="container catalog" data-catalog="com" data-preset='{}'>
@@ -522,9 +524,9 @@ function purchase() {
 <section class="section"><div class="container">
   <div class="sec-head"><span class="eyebrow">Способи оплати</span><h2 class="h2">Оберіть зручний варіант</h2></div>
   <div class="pcards">
-    <div class="pcard2" style="background:var(--soft)"><div class="pcard2__b"><span class="term__v accent">до ${maxTerm('installment')} міс.</span><h3 class="h4">Розтермінування від забудовника</h3><p>Перший внесок від 30%, решта — рівними платежами. Термін залежить від ЖК: від 6 до ${maxTerm('installment')} місяців.</p></div></div>
-    <div class="pcard2" style="background:var(--soft)"><div class="pcard2__b"><span class="term__v accent">100%</span><h3 class="h4">Повна оплата</h3><p>Одноразова оплата повної вартості квартири. Про актуальні акційні пропозиції запитуйте у відділі продажів.</p></div></div>
-    <div class="pcard2" style="background:var(--soft)"><div class="pcard2__b"><span class="term__v accent">до ${maxTerm('credit')} років</span><h3 class="h4">Кредитування</h3><p>Кредитування до ${maxTerm('credit')} років доступне в ${anyTerm('credit').length} ЖК — див. таблицю порівняння нижче.</p></div></div>
+    <div class="pcard2"><div class="pcard2__b"><span class="term__v accent">до ${maxTerm('installment')} міс.</span><h3 class="h4">Розтермінування від забудовника</h3><p>Перший внесок від 30%, решта — рівними платежами. Термін залежить від ЖК: від 6 до ${maxTerm('installment')} місяців.</p></div></div>
+    <div class="pcard2"><div class="pcard2__b"><span class="term__v accent">100%</span><h3 class="h4">Повна оплата</h3><p>Одноразова оплата повної вартості квартири. Про актуальні акційні пропозиції запитуйте у відділі продажів.</p></div></div>
+    <div class="pcard2"><div class="pcard2__b"><span class="term__v accent">до ${maxTerm('credit')} років</span><h3 class="h4">Кредитування</h3><p>Кредитування до ${maxTerm('credit')} років доступне в ${anyTerm('credit').length} ЖК — див. таблицю порівняння нижче.</p></div></div>
   </div>
 </div></section>
 <section class="section section--soft" id="programs"><div class="container">
@@ -681,7 +683,7 @@ ${leadSection(D)}`;
   </article>
   <aside class="article__aside">
     ${pj.slice(0, 2).map((p) => projectCard(p, D, { sizes: '320px' })).join('')}
-    <div class="aside-card" style="position:relative;top:auto">${markSvg('mark-bg')}<p class="h4">Цікавить квартира${pj[0] ? ` у ЖК «${esc(pj[0].name)}»` : ''}?</p><p style="color:rgba(255,255,255,.7)">Розповімо про актуальні ціни та умови купівлі.</p>${lead('Новина — ' + n.title.slice(0, 60), 'Дізнатися ціни', 'btn btn--block')}</div>
+    <div class="aside-card" style="position:relative;top:auto">${markSvg('mark-bg')}<p class="h4">Цікавить квартира${pj[0] ? ` у ЖК «${esc(pj[0].name)}»` : ''}?</p><p class="muted">Розповімо про актуальні ціни та умови купівлі.</p>${lead('Новина — ' + n.title.slice(0, 60), 'Дізнатися ціни', 'btn btn--block')}</div>
   </aside>
 </div></section>
 ${rel.length ? `<section class="section section--soft"><div class="container"><div class="sec-head"><h2 class="eyebrow">Читайте також</h2></div><div class="ngrid">${rel.map((x) => newsCard(x, D)).join('')}</div></div></section>` : ''}`;
