@@ -446,7 +446,7 @@ function aptPage(a) {
   <div class="ainfo">
     <div class="bignums"><div><b>${fmt(a.area, 2)}</b><span>м² загальна площа</span></div>${a.living ? `<div><b>${fmt(a.living, 2)}</b><span>м² житлова площа</span></div>` : `<div><b>${a.type === 'smart' ? 'Smart' : a.type}</b><span>${a.type === 'smart' ? 'формат квартири' : plural(+a.type, 'кімната', 'кімнати', 'кімнат')}</span></div>`}</div>
     <div class="ainfo__card">
-      ${a.rooms.length ? `<dl class="kv">${a.rooms.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${fmt(v, 2)} м²</dd></div>`).join('')}</dl>` : ''}
+      ${a.rooms.length ? `${viz ? '<p class="small muted kv-hint">Наведіть або торкніться приміщення — підсвітимо його на плані</p>' : ''}<dl class="kv${viz ? ' kv--rooms' : ''}">${a.rooms.map(([k, v]) => `<div${viz ? ` data-room="${esc(k)}"` : ''}><dt>${esc(k)}</dt><dd>${fmt(v, 2)} м²</dd></div>`).join('')}</dl>` : ''}
       <dl class="kv"><div><dt>Житловий комплекс</dt><dd><a class="accent" href="${u('projects/' + p.slug + '/')}">ЖК «${esc(p.name)}»</a></dd></div><div><dt>Адреса</dt><dd>${esc(a.address || p.address)}</dd></div><div><dt>Будинок</dt><dd>${STATUS[p.status][0]}</dd></div>${(p.props.find(([k]) => k === 'Стан квартири') || [])[1] ? `<div><dt>Стан квартири</dt><dd>${esc(p.props.find(([k]) => k === 'Стан квартири')[1])}</dd></div>` : ''}</dl>
       <a class="btn btn--lg btn--block" href="#lead" data-modal="lead" ${dataCtx} data-title="Дізнатися вартість квартири" data-btn="Дізнатися вартість">Дізнатися вартість ${icon('arrow', 'i i--arrow')}</a>
       <a class="btn btn--outline btn--lg btn--block" href="#lead" data-modal="lead" ${dataCtx} data-title="Записатися на перегляд" data-btn="Записатися">Записатися на перегляд</a>

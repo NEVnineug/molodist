@@ -484,6 +484,13 @@ fieldset.fgroup{border:0;margin:0;padding:0}
 .plan2d text{font-family:var(--font);text-anchor:middle;fill:#232323}
 .plan2d .lb-a{font-size:1em;font-weight:600;letter-spacing:-.01em}
 .plan2d .lb-n{font-size:.5em;font-weight:600;fill:#6E685F;letter-spacing:.06em;text-transform:uppercase}
+.plan2d .hl polygon{fill:#CA3C32;fill-opacity:0;stroke:#CA3C32;stroke-opacity:0;stroke-width:.05;stroke-linejoin:round;transition:fill-opacity .35s var(--ease),stroke-opacity .35s var(--ease)}
+.plan2d.has-hl .hl polygon{fill:#0B0B0C;fill-opacity:.07}
+.plan2d.has-hl .hl polygon.is-on{fill:#CA3C32;fill-opacity:.16;stroke-opacity:1}
+.plan2d text{transition:fill .3s}
+.plan2d text.is-on .lb-a,.plan2d text.is-on .lb-n{fill:#B8322A}
+.vizbox.is-hl .viz__2d{opacity:1;transform:none}
+.vizbox.is-hl .viz__3d{opacity:0;pointer-events:none}
 
 /* ---------- apartment detail ---------- */
 .adetail{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr);gap:clamp(28px,4vw,64px);align-items:start}
@@ -510,6 +517,14 @@ fieldset.fgroup{border:0;margin:0;padding:0}
 .kv div:last-child{border-bottom:0}
 .kv dt{color:var(--muted)}
 .kv dd{font-weight:600;text-align:right}
+.kv-hint{display:flex;align-items:center;gap:8px;margin:-4px 0 6px}
+.kv-hint::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--red);flex:none}
+.kv--rooms div{position:relative;cursor:pointer;transition:padding .3s var(--ease),background .3s}
+.kv--rooms div::before{content:"";position:absolute;left:0;top:50%;width:3px;height:0;background:var(--red);transform:translateY(-50%);transition:height .3s var(--ease)}
+.kv--rooms div.is-on{padding-left:14px}
+.kv--rooms div.is-on::before{height:60%}
+.kv--rooms div.is-on dt{color:var(--text)}
+.kv--rooms div.is-on dd{color:var(--red-text)}
 .bignums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:var(--r-lg);overflow:hidden}
 .bignums div{background:var(--surface);padding:20px 22px;display:grid;gap:4px}
 .bignums b{font-size:40px;font-weight:600;letter-spacing:-.045em;line-height:1}

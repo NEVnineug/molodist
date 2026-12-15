@@ -213,6 +213,28 @@
     card.classList.toggle('is-3d', v === '3d'); card.classList.toggle('is-2d', v === '2d');
     $$('[data-viz]', card).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   });
+
+  // Apartment page: hovering a room in the list highlights it on the 2D plan
+  const vbox = $('.aplan--viz'), vsvg = vbox && $('svg', vbox);
+  if (vsvg) {
+    const rows = $$('.kv--rooms [data-room]'), zones = $$('[data-room]', vsvg);
+    const hover = matchMedia('(hover:hover)').matches;
+    const set = (name) => {
+      vbox.classList.toggle('is-hl', !!name); vsvg.classList.toggle('has-hl', !!name);
+      zones.forEach((z) => z.classList.toggle('is-on', z.dataset.room === name));
+      rows.forEach((r) => r.classList.toggle('is-on', r.dataset.room === name));
+    };
+    rows.forEach((r) => {
+      r.addEventListener('mouseenter', () => hover && set(r.dataset.room));
+      r.addEventListener('mouseleave', () => hover && set(null));
+      r.addEventListener('click', () => {
+        if (hover) return;
+        const on = !r.classList.contains('is-on'); set(on ? r.dataset.room : null);
+        const bb = vbox.getBoundingClientRect();
+        if (on && (bb.bottom < 80 || bb.top > innerHeight - 80)) vbox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  }
   document.addEventListener('keydown', (e) => { const y = e.target.closest && e.target.closest('[data-yt]'); if (y && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); playYt(y); } });
   $$('[data-videos]').forEach((w) => {
     const main = $('[data-yt]', w);

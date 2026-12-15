@@ -165,6 +165,9 @@ export function toSVG(M, labels) {
     for (const p of wallPieces(w)) wl += `<polygon points="${pts([F.at(p.s0, -w.t / 2), F.at(p.s1, -w.t / 2), F.at(p.s1, w.t / 2), F.at(p.s0, w.t / 2)])}"/>`;
   }
   s += `<g class="op">${ow}</g><g class="wa">${wl}</g>`;
+  // room highlight layer (driven by the room list on the apartment page)
+  const ea = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  s += `<g class="hl">${M.rooms.filter((r) => r.n).map((r) => `<polygon data-room="${ea(r.n)}" points="${pts(r.p)}"/>`).join('')}</g>`;
   // label size follows the plan size so it stays legible in a card
   const fs = Math.min(0.5, Math.max(0.27, Math.max(W, D) / 30));
   s += `<g class="plb" style="font-size:${f2(fs)}px">${M.rooms.filter((r) => r.l && labels.rooms[r.n]).map((r) => {
@@ -172,7 +175,7 @@ export function toSVG(M, labels) {
     const xs = r.p.map((p) => p[0]), rw = Math.max(...xs) - Math.min(...xs);
     if (L.a.length * fs * 0.55 > rw * 1.02) return '';
     const name = L.t && L.t.length * fs * 0.5 * 0.62 < rw ? `<tspan class="lb-n" x="${f2(r.l[0])}" dy="${f2(fs * 1.05)}">${L.t}</tspan>` : '';
-    return `<text x="${f2(r.l[0])}" y="${f2(r.l[1])}"><tspan class="lb-a" x="${f2(r.l[0])}">${L.a}</tspan>${name}</text>`;
+    return `<text data-room="${ea(r.n)}" x="${f2(r.l[0])}" y="${f2(r.l[1])}"><tspan class="lb-a" x="${f2(r.l[0])}">${L.a}</tspan>${name}</text>`;
   }).join('')}</g>`;
   return s + '</svg>';
 }
