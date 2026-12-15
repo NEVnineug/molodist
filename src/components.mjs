@@ -238,9 +238,19 @@ export function projectCard(p, D, { cls = '', sizes = '(max-width:720px) 100vw, 
 
 export function aptCard(a, D, { sizes = '(max-width:720px) 90vw, (max-width:1200px) 45vw, 28vw' } = {}) {
   const p = D.P[a.project];
-  return `<article class="acard">
-  <div class="acard__plan">${pic(a.plan, { alt: `Планування: ${TYPE_LABEL[a.type]} ${area(a.area)}, ЖК «${p.name}»`, sizes })}
-    <div class="acard__badges">${statusChip(p)}${a.terrace ? '<span class="chip">З терасою</span>' : ''}</div></div>
+  const v = D.viz && D.viz[a.slug];
+  const badges = `<div class="acard__badges">${statusChip(p)}${a.terrace ? '<span class="chip">З терасою</span>' : ''}</div>`;
+  const plan = v
+    ? `<div class="acard__plan acard__viz">
+    <div class="viz__2d">${v.svg}</div>
+    <div class="viz__3d">${pic(v.img, { alt: `3D-візуалізація: ${TYPE_LABEL[a.type]} ${area(a.area)} з меблями, ЖК «${p.name}»`, sizes })}<span class="viz__note">Меблі та декор — для прикладу</span></div>
+    ${badges}
+    <div class="viz__tabs" role="group" aria-label="Вигляд планування"><button type="button" class="viz__b viz__b--2d" aria-pressed="true" data-viz="2d">2D</button><button type="button" class="viz__b viz__b--3d" aria-pressed="false" data-viz="3d">3D</button></div>
+  </div>`
+    : `<div class="acard__plan">${pic(a.plan, { alt: `Планування: ${TYPE_LABEL[a.type]} ${area(a.area)}, ЖК «${p.name}»`, sizes })}
+    ${badges}</div>`;
+  return `<article class="acard${v ? ' acard--viz' : ''}">
+  ${plan}
   <div class="acard__body">
     <h3 class="acard__title"><a href="${u('apartments/' + a.slug + '/')}">${TYPE_LABEL[a.type]}${a.code ? ` · ${esc(a.code)}` : ''}</a></h3>
     <p class="acard__proj">ЖК «${esc(p.name)}» · ${esc(p.cityName)}</p>

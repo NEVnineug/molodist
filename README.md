@@ -40,3 +40,20 @@ Workflow `.github/workflows/static.yml` збирає сайт і публіку�
 python3 tools/prepare.py    # потрібні Pillow і curl; кеш оригіналів лежить у tools/.cache
 node src/build.mjs
 ```
+
+## Схеми планувань 2D/3D
+
+Картки квартир на головній показують перемальовану в єдиному стилі 2D-схему. Наведення курсора (або кнопка «3D» на телефоні) відкриває 3D-візуалізацію з меблями. Площі приміщень беруться з `site.json`. Меблі мають ілюстративний характер, про що повідомляє підпис на зображенні.
+
+- `tools/plans/models/*.mjs`: моделі планувань (стіни, отвори, кімнати, меблі), обведені за оригінальними планами в пікселях
+- `tools/plans/lib.mjs`: нормалізація моделі та генерація SVG
+- `tools/plans/scene.js`: сцена three.js з процедурними меблями і м'яким освітленням (накопичення кадрів)
+- `tools/plans/render.mjs`: рендер у headless Chromium; пише `src/data/plans/*.svg`, `index.json` і WebP у `src/assets/img/plans/`
+
+Щоб додати квартиру, створіть модель із `slug` квартири й запустіть:
+
+```bash
+cd tools/plans && npm install && cd ../..
+node tools/plans/render.mjs <id моделі> --samples=128 --size=1600   # потрібні Playwright (Chromium) і Pillow
+node tools/plans/render.mjs <id моделі> --svg-only                  # лише 2D-схема
+```

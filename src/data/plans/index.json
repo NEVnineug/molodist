@@ -1,0 +1,64 @@
+{
+ "1-kimnatna-kvartira-1b-2": {
+  "svg": "1-kimnatna-kvartira-1b-2.svg",
+  "view": {},
+  "img": {
+   "src": "plans/1-kimnatna-kvartira-1b-2-1000.webp",
+   "srcset": "plans/1-kimnatna-kvartira-1b-2-600.webp 600w, plans/1-kimnatna-kvartira-1b-2-1000.webp 1000w",
+   "w": 1000,
+   "h": 1000
+  }
+ },
+ "1-kimnatna-kvartira-27": {
+  "svg": "1-kimnatna-kvartira-27.svg",
+  "view": {},
+  "img": {
+   "src": "plans/1-kimnatna-kvartira-27-1000.webp",
+   "srcset": "plans/1-kimnatna-kvartira-27-600.webp 600w, plans/1-kimnatna-kvartira-27-1000.webp 1000w",
+   "w": 1000,
+   "h": 1000
+  }
+ },
+ "2-kimnatna-kvartira-2g-4": {
+  "svg": "2-kimnatna-kvartira-2g-4.svg",
+  "view": {},
+  "img": {
+   "src": "plans/2-kimnatna-kvartira-2g-4-1000.webp",
+   "srcset": "plans/2-kimnatna-kvartira-2g-4-600.webp 600w, plans/2-kimnatna-kvartira-2g-4-1000.webp 1000w",
+   "w": 1000,
+   "h": 1000
+  }
+ },
+ "2-kimnatna-kvartira-10": {
+  "svg": "2-kimnatna-kvartira-10.svg",
+  "view": {
+   "az": -20
+  },
+  "img": {
+   "src": "plans/2-kimnatna-kvartira-10-1000.webp",
+   "srcset": "plans/2-kimnatna-kvartira-10-600.webp 600w, plans/2-kimnatna-kvartira-10-1000.webp 1000w",
+   "w": 1000,
+   "h": 1000
+  }
+ },
+ "2-kimnatna-kvartira-9": {
+  "svg": "2-kimnatna-kvartira-9.svg",
+  "view": {},
+  "img": {
+   "src": "plans/2-kimnatna-kvartira-9-1000.webp",
+   "srcset": "plans/2-kimnatna-kvartira-9-600.webp 600w, plans/2-kimnatna-kvartira-9-1000.webp 1000w",
+   "w": 1000,
+   "h": 1000
+  }
+ },
+ "1-kimnatna-kvartira-15": {
+  "svg": "1-kimnatna-kvartira-15.svg",
+  "view": {},
+  "img": {
+   "src": "plans/1-kimnatna-kvartira-15-1000.webp",
+   "srcset": "plans/1-kimnatna-kvartira-15-600.webp 600w, plans/1-kimnatna-kvartira-15-1000.webp 1000w",
+   "w": 1000,
+   "h": 1000
+  }
+ }
+}

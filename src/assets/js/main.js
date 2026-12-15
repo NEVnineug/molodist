@@ -204,6 +204,15 @@
     el.appendChild(f);
   };
   document.addEventListener('click', (e) => { const y = e.target.closest('[data-yt]'); if (y) playYt(y); });
+
+  /* ---------------- plan cards: 2D / 3D toggle ---------------- */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-viz]'); if (!b) return;
+    e.preventDefault();
+    const card = b.closest('.acard--viz'), v = b.dataset.viz;
+    card.classList.toggle('is-3d', v === '3d'); card.classList.toggle('is-2d', v === '2d');
+    $$('[data-viz]', card).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  });
   document.addEventListener('keydown', (e) => { const y = e.target.closest && e.target.closest('[data-yt]'); if (y && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); playYt(y); } });
   $$('[data-videos]').forEach((w) => {
     const main = $('[data-yt]', w);
